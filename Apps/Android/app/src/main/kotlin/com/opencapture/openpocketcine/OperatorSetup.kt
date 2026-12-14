@@ -27,7 +27,7 @@ import com.opencapture.opencine.cameracontrols.MonitorTeleprompterDialog
 
 object SettingsHelpCopy : OperatorHelpCopy("OpenPocketCine") {
     const val PROTOCOL =
-        "Camera control speaks DUML over Bluetooth and the camera's Wi-Fi. No DJI SDK is bundled or required."
+        "相机控制通过蓝牙与相机 Wi-Fi 上的 DUML 协议实现，不捆绑也不依赖 DJI SDK。"
 }
 
 object OpenPocketCineLinks {
