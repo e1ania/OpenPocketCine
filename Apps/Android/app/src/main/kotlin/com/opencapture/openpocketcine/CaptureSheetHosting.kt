@@ -61,7 +61,7 @@ internal fun AppModel.observedCaptureSessionState(status: CameraStatus): Capture
 internal fun AppModel.PocketCommonDrum(sheet: LiveSheet, status: CameraStatus, field: MonitorCaptureField?, enabled: Boolean) {
     val retained = retainedCapturePanelField(field, sheet, status.expoMode)
     if (retained == null) {
-        Text("Setting not available", color = LiveDesign.muted)
+        Text("该设置当前不可用", color = LiveDesign.muted)
     } else {
         val choices = retained.choices.filter { choice -> when (val value = choice.value) {
             is SettingValue.Iso -> value.value is ISOValue.Manual
@@ -148,7 +148,7 @@ internal fun AppModel.captureAudioService(): CaptureAudioService? {
         if (session.connectedCamera?.id != owner || !monitorLayout().audio || current == null ||
             CaptureAudioSourceID(current.session, current.epoch) != source) CaptureAudioCommitResult.UNAVAILABLE
         else if (session.phase != com.opencapture.opencine.vocabulary.ConnectionPhase.LIVE || session.controlBusy.value) {
-            session.presentControlNote("Audio control refused")
+            session.presentControlNote("音频控制被拒绝")
             CaptureAudioCommitResult.REFUSED
         } else {
             when (value) {

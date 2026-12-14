@@ -18,10 +18,10 @@ import com.opencapture.openpocketcine.bridge.SwiftCore
 internal val AppLutPickerCopy = LutPickerCopy(
     cameraTab = "DJI",
     autoId = LutCatalog.OFFICIAL_AUTO,
-    customHint = "Imported looks land here. Auto stays on Built-in or DJI.",
-    noLookCaption = "No matching look for this color / camera",
-    officialCubeCaption = "Official DJI Rec.709 cube",
-    cameraLooksCaption = "Official DJI looks for this color / camera",
+    customHint = "导入的 LUT 会出现在这里。自动模式仍使用内置或 DJI 的 LUT。",
+    noLookCaption = "该色彩 / 机型没有匹配的 LUT",
+    officialCubeCaption = "DJI 官方 Rec.709 cube",
+    cameraLooksCaption = "该色彩 / 机型对应的 DJI 官方 LUT",
 )
 
 private var processLutLibrary: MonitorLutLibrary? = null

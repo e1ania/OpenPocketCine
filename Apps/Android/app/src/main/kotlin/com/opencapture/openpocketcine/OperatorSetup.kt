@@ -74,7 +74,7 @@ internal fun operatorSetupApp(model: AppModel, onOpenTeleprompter: (() -> Unit)?
         theme = "DJI Black", themeHelp = SettingsHelpCopy.THEME,
         protocol = "DUML / BLE + Wi-Fi", protocolHelp = SettingsHelpCopy.PROTOCOL,
         version = formatAppVersion(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE.toLong()),
-        versionHelp = SettingsHelpCopy.APP_VERSION, termsHelp = "How you can use OpenPocketCine.",
+        versionHelp = SettingsHelpCopy.APP_VERSION, termsHelp = "OpenPocketCine 的使用方式。",
     ),
     sourceUrl = OpenPocketCineLinks.SOURCE,
     diagnostics = OperatorDiagnostics(

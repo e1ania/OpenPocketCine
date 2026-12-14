@@ -253,20 +253,20 @@ internal fun pairingWizard(
     radioOn: Boolean,
 ) = PairingWizard(
     bodies = listOf(
-        "Turn the camera on and keep the phone nearby. Pocket and Nano both appear. Choose the one you want.",
-        "If the camera shows Approve, tap it on that camera's screen. First-time pairing can wait up to 90 seconds.",
-        "We read the camera's network over Bluetooth, then join its Wi-Fi for you.",
-        "Exposure, LUTs and scopes go live as soon as the video link is up.",
+        "打开相机，把手机放在旁边。Pocket 和 Nano 都会出现在列表里，选择你要连的那台。",
+        "如果相机屏幕上出现「确认」，请在相机上点一下。首次配对最多可能要等 90 秒。",
+        "我们通过蓝牙读取相机的网络信息，然后帮你加入它的 Wi-Fi。",
+        "图传链路一连上，曝光、LUT 和示波器就都能用了。",
     ),
-    approveLines = listOf("Look for an Approve / pairing prompt", "Tap it on the camera screen"),
-    joinLines = listOf("Leave the camera on. It brings up its own Wi-Fi", "On 5.8 GHz that can take about a minute; we keep trying"),
+    approveLines = listOf("留意相机上的「确认」/ 配对提示", "在相机屏幕上点一下"),
+    joinLines = listOf("让相机保持开机，它会自己开启 Wi-Fi", "5.8 GHz 下大约要等一分钟，我们会一直重试"),
     label = label,
     joinedNetwork = joinedNetwork,
     vpnActive = vpnActive,
     blocker = when {
-        !granted && needsSettings -> "Open Settings"
-        !granted -> "Allow ${DiscoveryPermissions.settingsName(DiscoveryPermissions.discovery()).lowercase()}"
-        !radioOn -> "Turn Bluetooth on"
+        !granted && needsSettings -> "打开系统设置"
+        !granted -> "允许${DiscoveryPermissions.settingsName(DiscoveryPermissions.discovery())}"
+        !radioOn -> "打开蓝牙"
         else -> null
     },
 )
