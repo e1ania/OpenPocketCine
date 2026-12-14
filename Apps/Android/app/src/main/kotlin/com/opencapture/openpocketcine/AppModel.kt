@@ -126,6 +126,13 @@ class AppModel(
     /** Wi-Fi and Hotspot passwords, shared with Multiview (iOS `MultiviewNetworkStore`). */
     private val networkStore = com.opencapture.opencine.dji.MultiviewNetworkStore(context)
     val session = DjiCameraSession(context, AppSessionHost(context), borrowing, controlLease)
+
+    init {
+        // The stored switch is restored before any link exists. The session only records it: the
+        // sensor starts on the next LIVE and captures shared forward then, so a cold start with no
+        // camera does not keep the IMU running.
+        session.restoreHeadTrackingPreference(OperatorPrefs.headTrackingEnabled(appContext))
+    }
     /**
      * Live streaming of this model's own camera (single camera): the root model's, never a
      * Multiview tile's borrowed Live View or control editor. Null when the Swift library did not load.
@@ -256,6 +263,9 @@ class AppModel(
         private set
     override var gimbalStickSensitivity by mutableIntStateOf(OperatorPrefs.gimbalStickSensitivity(appContext))
         private set
+    /** Phone-IMU head tracking (experimental): the session owns the sensor and shared forward. */
+    override var headTrackingEnabled by mutableStateOf(OperatorPrefs.headTrackingEnabled(appContext))
+        private set
     override var virtualJoystickInvertPan by mutableStateOf(OperatorPrefs.virtualJoystickInvertPan(appContext))
         private set
     override var virtualJoystickInvertTilt by mutableStateOf(OperatorPrefs.virtualJoystickInvertTilt(appContext))
@@ -376,6 +386,17 @@ class AppModel(
         val clamped = value.coerceIn(1, 5)
         gimbalStickSensitivity = clamped
         OperatorPrefs.setGimbalStickSensitivity(appContext, clamped)
+    }
+
+    /**
+     * Turning head tracking on captures shared forward from the gimbal's live pose and the head's
+     * current direction; turning it off sends the relative-zero stop. The stored choice is also
+     * what a later connect re-applies, so the switch survives a session.
+     */
+    override fun updateHeadTrackingEnabled(value: Boolean) {
+        headTrackingEnabled = value
+        OperatorPrefs.setHeadTrackingEnabled(appContext, value)
+        session.setHeadTrackingEnabled(value)
     }
 
     override fun updateVirtualJoystickInvertPan(value: Boolean) {
