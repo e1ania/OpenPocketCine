@@ -16,6 +16,7 @@ import com.opencapture.opencine.cameracontrols.GimbalGamepadDriver
 import com.opencapture.opencine.cameracontrols.LiveGimbalPanel
 import com.opencapture.opencine.cameracontrols.LiveSheet
 import com.opencapture.opencine.dji.GimbalMoveEngine
+import com.opencapture.opencine.dji.HeadTrackAxes
 import com.opencapture.opencine.motion.GimbalWaypointSlot
 import com.opencapture.opencine.runtime.MonitorHDRDisplay
 import android.content.Context
@@ -132,6 +133,15 @@ class AppModel(
         // sensor starts on the next LIVE and captures shared forward then, so a cold start with no
         // camera does not keep the IMU running.
         session.restoreHeadTrackingPreference(OperatorPrefs.headTrackingEnabled(appContext))
+        // The axis mapping is read from storage, not from the states below: this block runs before
+        // those property initialisers, the same reason the switch above is read the same way.
+        session.setHeadTrackAxes(
+            HeadTrackAxes(
+                invertPitch = OperatorPrefs.headTrackingInvertPitch(appContext),
+                invertYaw = OperatorPrefs.headTrackingInvertYaw(appContext),
+                swapAxes = OperatorPrefs.headTrackingSwapAxes(appContext),
+            ),
+        )
     }
     /**
      * Live streaming of this model's own camera (single camera): the root model's, never a
@@ -266,6 +276,12 @@ class AppModel(
     /** Phone-IMU head tracking (experimental): the session owns the sensor and shared forward. */
     override var headTrackingEnabled by mutableStateOf(OperatorPrefs.headTrackingEnabled(appContext))
         private set
+    override var headTrackingInvertPitch by mutableStateOf(OperatorPrefs.headTrackingInvertPitch(appContext))
+        private set
+    override var headTrackingInvertYaw by mutableStateOf(OperatorPrefs.headTrackingInvertYaw(appContext))
+        private set
+    override var headTrackingSwapAxes by mutableStateOf(OperatorPrefs.headTrackingSwapAxes(appContext))
+        private set
     override var virtualJoystickInvertPan by mutableStateOf(OperatorPrefs.virtualJoystickInvertPan(appContext))
         private set
     override var virtualJoystickInvertTilt by mutableStateOf(OperatorPrefs.virtualJoystickInvertTilt(appContext))
@@ -398,6 +414,31 @@ class AppModel(
         OperatorPrefs.setHeadTrackingEnabled(appContext, value)
         session.setHeadTrackingEnabled(value)
     }
+
+    /**
+     * Axis corrections for the mount. The run keeps its lock: the session hands the mapping to
+     * the tracker, which re-takes shared forward so the gimbal does not jump.
+     */
+    override fun updateHeadTrackingInvertPitch(value: Boolean) {
+        headTrackingInvertPitch = value
+        OperatorPrefs.setHeadTrackingInvertPitch(appContext, value)
+        session.setHeadTrackAxes(axisMapping())
+    }
+
+    override fun updateHeadTrackingInvertYaw(value: Boolean) {
+        headTrackingInvertYaw = value
+        OperatorPrefs.setHeadTrackingInvertYaw(appContext, value)
+        session.setHeadTrackAxes(axisMapping())
+    }
+
+    override fun updateHeadTrackingSwapAxes(value: Boolean) {
+        headTrackingSwapAxes = value
+        OperatorPrefs.setHeadTrackingSwapAxes(appContext, value)
+        session.setHeadTrackAxes(axisMapping())
+    }
+
+    private fun axisMapping(): HeadTrackAxes =
+        HeadTrackAxes(headTrackingInvertPitch, headTrackingInvertYaw, headTrackingSwapAxes)
 
     override fun updateVirtualJoystickInvertPan(value: Boolean) {
         virtualJoystickInvertPan = value
